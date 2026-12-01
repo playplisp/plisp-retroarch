@@ -8,22 +8,36 @@ The source lives with the rest of p'lisp and goes public with the first real rel
 
 ## Download
 
-Get the zip for your device (test build 0.0.1, 2026-12-01):
+Get the zip for your device (test build 0.0.2, 2026-12-01):
 
 | Zip | For |
 |---|---|
+| [plisp-libretro-macos-tb19.zip](https://github.com/playplisp/plisp-retroarch/raw/main/builds/plisp-libretro-macos-tb19.zip) | Mac with macOS 11 or newer, Apple silicon and Intel |
+| [plisp-libretro-windows-x86_64-tb19.zip](https://github.com/playplisp/plisp-retroarch/raw/main/builds/plisp-libretro-windows-x86_64-tb19.zip) | Windows 10 or 11, 64-bit |
 | [plisp-libretro-linux-x86_64-tb19.zip](https://github.com/playplisp/plisp-retroarch/raw/main/builds/plisp-libretro-linux-x86_64-tb19.zip) | Steam Deck (the Flatpak RetroArch) and Linux PCs |
 | [plisp-libretro-linux-aarch64-tb19.zip](https://github.com/playplisp/plisp-retroarch/raw/main/builds/plisp-libretro-linux-aarch64-tb19.zip) | 64-bit Linux handhelds: muOS, Knulli, ROCKNIX, ArkOS |
 
-Both need glibc 2.28 or newer. Builds for Mac, Windows, Android and 32-bit handhelds come later.
+The Linux builds need glibc 2.28 or newer. Builds for Android and 32-bit handhelds come later.
 
 ## Install
 
-1. Copy `plisp_libretro.so` into RetroArch's `cores` folder.
-2. Copy `plisp_libretro.info` into RetroArch's `info` folder. The core works without it, with a plainer name.
-3. Copy `slipstream.plapp` anywhere on your SD card, for example `roms/plisp/`.
+Each zip holds the core, `plisp_libretro.info`, the game `slipstream.plapp` and a README.
 
-On a Steam Deck, the Steam version of RetroArch only takes cores from Steam, so use the Flatpak version from
+1. Copy the core (`plisp_libretro.dylib`, `.dll` or `.so`) into RetroArch's `cores` folder. RetroArch shows
+   where that is under Settings, Directory.
+2. Copy `plisp_libretro.info` into RetroArch's `info` folder. The core works without it, with a plainer name.
+3. Copy `slipstream.plapp` anywhere you like, for example `roms/plisp/` on an SD card.
+
+**On a Mac,** macOS quarantines downloaded files and RetroArch then can't load the core. Clear the flag once
+in Terminal:
+
+```
+xattr -d com.apple.quarantine ~/Library/Application\ Support/RetroArch/cores/plisp_libretro.dylib
+```
+
+**On Windows,** SmartScreen or an antivirus may warn about the file, because test builds are not signed yet.
+
+**On a Steam Deck,** the Steam version of RetroArch only takes cores from Steam, so use the Flatpak version from
 Discover for now.
 
 ## Play
