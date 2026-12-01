@@ -8,12 +8,12 @@ The source lives with the rest of p'lisp and goes public with the first real rel
 
 ## Download
 
-Get the zip for your device from [Releases](https://github.com/playplisp/plisp-retroarch/releases):
+Get the zip for your device (test build 0.0.1, 2026-12-01):
 
 | Zip | For |
 |---|---|
-| `plisp-libretro-linux-x86_64-tb19.zip` | Steam Deck (the Flatpak RetroArch) and Linux PCs |
-| `plisp-libretro-linux-aarch64-tb19.zip` | 64-bit Linux handhelds: muOS, Knulli, ROCKNIX, ArkOS |
+| [plisp-libretro-linux-x86_64-tb19.zip](https://github.com/playplisp/plisp-retroarch/raw/main/builds/plisp-libretro-linux-x86_64-tb19.zip) | Steam Deck (the Flatpak RetroArch) and Linux PCs |
+| [plisp-libretro-linux-aarch64-tb19.zip](https://github.com/playplisp/plisp-retroarch/raw/main/builds/plisp-libretro-linux-aarch64-tb19.zip) | 64-bit Linux handhelds: muOS, Knulli, ROCKNIX, ArkOS |
 
 Both need glibc 2.28 or newer. Builds for Mac, Windows, Android and 32-bit handhelds come later.
 
