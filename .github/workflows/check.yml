@@ -16,7 +16,7 @@ jobs:
         include:
           - { os: windows-latest, zip: plisp-libretro-windows-x86_64-tb19.zip, core: plisp_libretro.dll }
           - { os: macos-latest, zip: plisp-libretro-macos-tb19.zip, core: plisp_libretro.dylib }
-          - { os: macos-13, zip: plisp-libretro-macos-tb19.zip, core: plisp_libretro.dylib }
+          - { os: macos-15-intel, zip: plisp-libretro-macos-tb19.zip, core: plisp_libretro.dylib }
           - { os: ubuntu-latest, zip: plisp-libretro-linux-x86_64-tb19.zip, core: plisp_libretro.so }
           - { os: ubuntu-24.04-arm, zip: plisp-libretro-linux-aarch64-tb19.zip, core: plisp_libretro.so }
     runs-on: ${{ matrix.os }}
