@@ -6,6 +6,8 @@ RetroArch, so a game made in the workbench at https://playplisp.com plays on you
 **This repo holds test builds only.** They are early: the games play and make sound, but nothing saves yet.
 The source lives with the rest of p'lisp and goes public with the first real release.
 
+To hear about new builds and the pocket calculator, [get updates by email](https://playplisp.com/hardware).
+
 ## Download
 
 Get the zip for your device (test build 0.0.2, 2026-12-01):
