@@ -1,0 +1,33 @@
+name: check
+# Loads each test build in a small libretro frontend (tools/check.py) on the system it is for.
+# Runs only when a build or the checker changes.
+on:
+  push:
+    branches: [main]
+    paths: ['builds/**', 'tools/check.py', '.github/workflows/check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, zip: plisp-libretro-windows-x86_64-tb19.zip, core: plisp_libretro.dll }
+          - { os: macos-latest, zip: plisp-libretro-macos-tb19.zip, core: plisp_libretro.dylib }
+          - { os: macos-13, zip: plisp-libretro-macos-tb19.zip, core: plisp_libretro.dylib }
+          - { os: ubuntu-latest, zip: plisp-libretro-linux-x86_64-tb19.zip, core: plisp_libretro.so }
+          - { os: ubuntu-24.04-arm, zip: plisp-libretro-linux-aarch64-tb19.zip, core: plisp_libretro.so }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Unzip
+        shell: bash
+        run: mkdir out && cd out && unzip -q "../builds/${{ matrix.zip }}" && ls -l
+      - name: Check
+        shell: bash
+        run: python -I tools/check.py "out/${{ matrix.core }}" out/slipstream.plapp
