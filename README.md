@@ -69,3 +69,7 @@ saw. A photo of the screen helps.
 ## Licence
 
 MIT OR Apache-2.0.
+
+## Support p'lisp
+
+If p'lisp is useful to you, you can support it on Ko-fi: https://ko-fi.com/playplisp
